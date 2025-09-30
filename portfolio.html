@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Manan Shah | Cybersecurity Projects</title>
+    <meta name="description" content="Explore cybersecurity projects including penetration testing, vulnerability assessments, and security implementations.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.7.0/p5.min.js"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        :root {
+            --cyber-blue: #00d4ff;
+            --matrix-green: #00ff88;
+            --warning-amber: #ff6b35;
+            --deep-charcoal: #1a1a1a;
+            --steel-gray: #2d3748;
+            --soft-white: #f7fafc;
+            --muted-gray: #a0aec0;
+            --crimson-red: #e53e3e;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--deep-charcoal);
+            color: var(--soft-white);
+            overflow-x: hidden;
+        }
+        
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        .font-orbitron {
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        /* Background Effects */
+        .cyber-bg {
+            background: linear-gradient(135deg, var(--deep-charcoal) 0%, #0f0f0f 100%);
+            position: relative;
+        }
+        
+        .circuit-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.1;
+            background-image: 
+                linear-gradient(90deg, var(--cyber-blue) 1px, transparent 1px),
+                linear-gradient(var(--cyber-blue) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: circuit-flow 20s linear infinite;
+        }
+        
+        @keyframes circuit-flow {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+        
+        /* Glow Effects */
+        .glow-blue {
+            box-shadow: 0 0 20px var(--cyber-blue), 0 0 40px var(--cyber-blue);
+        }
+        
+        .text-glow {
+            text-shadow: 0 0 10px var(--cyber-blue), 0 0 20px var(--cyber-blue);
+        }
+        
+        /* Navigation */
+        .nav-glass {
+            background: rgba(26, 26, 26, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--cyber-blue);
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: var(--cyber-blue);
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--cyber-blue);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        /* Vulnerability Scanner */
+        .scanner-container {
+            background: rgba(45, 55, 72, 0.8);
+            border: 1px solid var(--cyber-blue);
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .scanner-input {
+            background: var(--steel-gray);
+            border: 1px solid var(--cyber-blue);
+            border-radius: 6px;
+            padding: 12px;
+            color: var(--soft-white);
+            width: 100%;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        .scanner-input:focus {
+            outline: none;
+            border-color: var(--matrix-green);
+            box-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
+        }
+        
+        .scan-progress {
+            height: 8px;
+            background: var(--steel-gray);
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+        
+        .scan-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--cyber-blue), var(--matrix-green));
+            border-radius: 4px;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        .vulnerability-card {
+            background: rgba(45, 55, 72, 0.6);
+            border: 1px solid transparent;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 0.5rem 0;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .vulnerability-card:hover {
+            border-color: var(--cyber-blue);
+            transform: translateX(5px);
+        }
+        
+        .vulnerability-card.critical {
+            border-left: 4px solid var(--crimson-red);
+        }
+        
+        .vulnerability-card.high {
+            border-left: 4px solid var(--warning-amber);
+        }
+        
+        .vulnerability-card.medium {
+            border-left: 4px solid var(--cyber-blue);
+        }
+        
+        .vulnerability-card.low {
+            border-left: 4px solid var(--matrix-green);
+        }
+        
+        /* Project Grid */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .project-card {
+            background: rgba(45, 55, 72, 0.6);
+            border: 1px solid transparent;
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .project-card:hover {
+            border-color: var(--cyber-blue);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.2);
+        }
+        
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.1), transparent);
+            transition: left 0.5s;
+        }
+        
+        .project-card:hover::before {
+            left: 100%;
+        }
+        
+        /* Buttons */
+        .cyber-btn {
+            background: linear-gradient(45deg, var(--cyber-blue), var(--matrix-green));
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            color: var(--deep-charcoal);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cyber-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 212, 255, 0.4);
+        }
+        
+        .cyber-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal-content {
+            background: var(--steel-gray);
+            border: 1px solid var(--cyber-blue);
+            border-radius: 12px;
+            padding: 2rem;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            color: var(--muted-gray);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+        
+        .modal-close:hover {
+            color: var(--crimson-red);
+        }
+        
+        /* Footer */
+        .footer {
+            background: rgba(15, 15, 15, 0.9);
+            border-top: 1px solid var(--steel-gray);
+            padding: 2rem 0;
+            text-align: center;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .scanner-container {
+                padding: 1rem;
+            }
+            
+            .project-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .project-card {
+                padding: 1rem;
+            }
+        }
+        
+        /* Scroll Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Scanning Animation */
+        .scanning {
+            animation: scan-pulse 1s infinite;
+        }
+        
+        @keyframes scan-pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body class="cyber-bg">
+    <!-- Circuit Pattern Background -->
+    <div class="circuit-pattern"></div>
+    
+    <!-- Navigation -->
+    <nav class="nav-glass fixed top-0 left-0 right-0 z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="font-orbitron text-xl font-bold text-glow">
+                    <a href="index.html">Manan Shah</a>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="portfolio.html" class="nav-link text-cyber-blue">Portfolio</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-cyber-blue">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Header -->
+    <section class="pt-32 pb-16">
+        <div class="container mx-auto px-6">
+            <div class="text-center reveal">
+                <h1 class="font-orbitron text-5xl lg:text-7xl font-bold mb-6 text-glow">
+                    SECURITY
+                    <br>
+                    <span class="text-matrix-green">PORTFOLIO</span>
+                </h1>
+                <p class="text-xl text-muted-gray max-w-3xl mx-auto">
+                    Explore real-world cybersecurity implementations, vulnerability assessments, and security research projects 
+                    that demonstrate advanced technical capabilities and industry expertise.
+                </p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Interactive Vulnerability Scanner -->
+    <section class="py-16">
+        <div class="container mx-auto px-6">
+            <div class="reveal">
+                <h2 class="font-orbitron text-3xl font-bold mb-8 text-center text-glow">Vulnerability Assessment Tool</h2>
+                <div class="scanner-container">
+                    <div class="grid lg:grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="font-orbitron text-xl font-bold mb-4 text-cyber-blue">Target Configuration</h3>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-mono text-muted-gray mb-2">Target URL/IP Address</label>
+                                    <input type="text" id="target-input" class="scanner-input" 
+                                           placeholder="https://example.com or 192.168.1.1" 
+                                           value="demo-secure.example.com">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-mono text-muted-gray mb-2">Scan Type</label>
+                                    <select id="scan-type" class="scanner-input">
+                                        <option value="full">Full Security Assessment</option>
+                                        <option value="web">Web Application Scan</option>
+                                        <option value="network">Network Vulnerability Scan</option>
+                                        <option value="compliance">Compliance Check</option>
+                                    </select>
+                                </div>
+                                <button id="start-scan" class="cyber-btn w-full">
+                                    Initiate Security Scan
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h3 class="font-orbitron text-xl font-bold mb-4 text-matrix-green">Scan Progress</h3>
+                            <div id="scan-status" class="text-muted-gray mb-4">Ready to scan</div>
+                            <div class="scan-progress">
+                                <div id="scan-bar" class="scan-bar"></div>
+                            </div>
+                            <div id="scan-percentage" class="text-center text-sm text-muted-gray mb-4">0%</div>
+                            
+                            <div id="vulnerability-results" class="space-y-2 max-h-64 overflow-y-auto">
+                                <!-- Vulnerabilities will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Project Grid -->
+    <section class="py-16">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-orbitron text-4xl font-bold mb-4 text-glow">Featured Projects</h2>
+                <p class="text-xl text-muted-gray">Comprehensive cybersecurity implementations and research</p>
+            </div>
+            
+            <div class="project-grid">
+                <!-- Project 1: Enterprise Penetration Testing -->
+                <div class="project-card reveal" data-project="pentest">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-orbitron text-xl font-bold text-cyber-blue">Enterprise Penetration Testing</h3>
+                        <span class="px-2 py-1 bg-crimson-red rounded text-xs">CRITICAL IMPACT</span>
+                    </div>
+                    <p class="text-muted-gray mb-4">
+                        Comprehensive security assessment for Fortune 500 financial services company, identifying critical 
+                        vulnerabilities in web applications, network infrastructure, and employee security awareness.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-2 py-1 bg-steel-gray rounded text-xs">Penetration Testing</span>
+                        <span class="px-2 py-1 bg-steel-gray rounded text-xs">Social Engineering</span>
+                        <span class="px-2 py-1 bg-steel-gray rounded text-xs">Network Security</span>
+                        <span class="px-2 py-1 bg-steel-gray rounded text-xs">Compliance</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-4 mb-4 text-center">
+                        <div>
+                            <div class="text-lg font-bold text-crimson-red">47</div>
+                            <div class="text-xs text-muted-gray">Vulnerabilities</div>
+                        </div>
+                        <div>
+                            <div class="text-lg font-bold text-warning-amber">12</div>
+                            <div class="text-xs text-muted-gray">Critical</div>
+                        </div>
+                        <div>
+                            <div class="text-lg font-bold text-matrix-green">100%</div>
+                            <div class="text-xs text-muted-gray">Remediation</div>
+                        </div>
+                    </div>
+                    <button class="cyber-btn w-full">View Case Study</button>
+                </div>
+                
+                <!-- Project 2: Zero Trust Architecture -->
+                <div class="project-card reveal" data-project="zerotrust">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-orbitron text-xl font-bold text-matrix-green">Zero Trust Network Architecture</h3>
+                        <span class="px-2 py-1 bg-matrix-green rounded text-xs">IMPLEMENTED</span>
+                    </div>
+                    <p class="text-muted-gray mb-4">
+                        Designed and implemented comprehensive zero-trust security model for healthcare organization 
+                        with 5000+ employees, protecting sensitive patient data and ensuring HIPAA compliance.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-2 py-1 bg-steel-gray rounded text-xs">Zero Trust</span>
+                        <span class="px-2 py-1 bg-steel-gray rounded text-xs">Identity Management</span>
+                        <span class="px-2 py-1 bg-steel-gray rounded text-xs">Network Segmentation</span>
+                        <span class="px-2 py-1 bg-steel-gray rounded text-xs">HIPAA</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-4 mb-4 text-center">
+                        <div>
+                            <div class="text-lg font-bold text-cyber-blue">5000+</div>
+                            <div class="text-xs text-muted-gray">Users Protected</div>
+                        </div>
+                        <div>
+                            <div class="text-lg font-bold text-matrix-green">99.9%</div>
+                            <div class="text-xs text-muted-gray">Uptime</div>
+                        </div>
+                        <div>
+                            <div class="text-lg font-bold text-warning-amber">0</div>
+                            <div class="text-xs text-muted-gray">Data Breaches</div>
+                        </div>
+                    </div>
+                    <button class="cyber-btn w-full">View Case Study</button>
+                </div>
+                
+                <!-- Project 3: Incident Response Platform -->
+                <div class="project-card reveal" data-project="incident">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-orbitron text-xl font-bold text-warning-amber">Automated Incident Response</h3>
+                        <span class="px-2 py-1 bg-warning-amber rounded text-xs">INNOVATION</span>
+                    </div>
+                    <p class="text-muted-gray mb-4">
+                        Developed AI-powered incident response platform with automated threat detection, forensic analysis, 
+                        and response orchestration, reducing response time by 85% and improving accuracy by 92%.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-2 py-1 bg-steel-gray rounded text-xs">Machine Learning</span>
+                        <span class="px-2 py-1 bg-steel-gray rounded text-xs">Automation</span>
+                        <span class="px-2 py-1 bg-steel-gray rounded text-xs">SOAR</span>
+                        <span class="px-2 py-1 bg-steel-gray rounded text-xs">Threat Intelligence</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-4 mb-4 text-center">
+                        <div>
+                            <div class="text-lg font-bold text-matrix-green">85%</div>
+                            <div class="text-xs text-muted-gray">Faster Response</div>
+                        </div>
+                        <div>
+                            <div class="text-lg font-bold text-cyber-blue">92%</div>
+                            <div class="text-xs text-muted-gray">Accuracy</div>
+                        </div>
+                        <div>
+                            <div class="text-lg font-bold text-warning-amber">24/7</div>
+                            <div class="text-xs text-muted-gray">Monitoring</div>
+                        </div>
+                    </div>
+                    <button class="cyber-btn w-full">View Case Study</button>
+                </div>
+                
+                <!-- Project 4: Cloud Security Assessment -->
+                <div class="project-card reveal" data-project="cloud">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-orbitron text-xl font-bold text-cyber-blue">Multi-Cloud Security Assessment</h3>
+                        <span class="px-2 py-1 bg-cyber-blue rounded text-xs">COMPREHENSIVE</span>
+                    </div>
+                    <p class="text-muted-gray mb-4">
+                        Comprehensive security assessment across AWS, Azure, and Google Cloud environments for 
+                        e-commerce platform with 10M+ users, ensuring compliance with SOC 2 and PCI DSS standards.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-2 py-1 bg-steel-gray rounded text-xs">Cloud Security</span>
+                        <span class="px-2 py-1 bg-steel-gray rounded text-xs">AWS</span>
+                        <span class="px-2 py-1 bg-steel-gray rounded text-xs">Azure</span>
+                        <span class="px-2 py-1 bg-steel-gray rounded text-xs">GCP</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-4 mb-4 text-center">
+                        <div>
+                            <div class="text-lg font-bold text-warning-amber">156</div>
+                            <div class="text-xs text-muted-gray">Misconfigurations</div>
+                        </div>
+                        <div>
+                            <div class="text-lg font-bold text-crimson-red">23</div>
+                            <div class="text-xs text-muted-gray">Critical Issues</div>
+                        </div>
+                        <div>
+                            <div class="text-lg font-bold text-matrix-green">98%</div>
+                            <div class="text-xs text-muted-gray">Compliance Score</div>
+                        </div>
+                    </div>
+                    <button class="cyber-btn w-full">View Case Study</button>
+                </div>
+                
+                <!-- Project 5: Malware Analysis Lab -->
+                <div class="project-card reveal" data-project="malware">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-orbitron text-xl font-bold text-crimson-red">Advanced Malware Analysis</h3>
+                        <span class="px-2 py-1 bg-crimson-red rounded text-xs">RESEARCH</span>
+                    </div>
+                    <p class="text-muted-gray mb-4">
+                        Established advanced malware analysis laboratory for reverse engineering sophisticated threats, 
+                        including ransomware, APTs, and zero-day exploits. Developed custom analysis tools and threat signatures.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-2 py-1 bg-steel-gray rounded text-xs">Reverse Engineering</span>
+                        <span class="px-2 py-1 bg-steel-gray rounded text-xs">Dynamic Analysis</span>
+                        <span class="px-2 py-1 bg-steel-gray rounded text-xs">Threat Hunting</span>
+                        <span class="px-2 py-1 bg-steel-gray rounded text-xs">Sandboxing</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-4 mb-4 text-center">
+                        <div>
+                            <div class="text-lg font-bold text-crimson-red">1,247</div>
+                            <div class="text-xs text-muted-gray">Samples Analyzed</div>
+                        </div>
+                        <div>
+                            <div class="text-lg font-bold text-warning-amber">89</div>
+                            <div class="text-xs text-muted-gray">New Signatures</div>
+                        </div>
+                        <div>
+                            <div class="text-lg font-bold text-matrix-green">12</div>
+                            <div class="text-xs text-muted-gray">CVEs Discovered</div>
+                        </div>
+                    </div>
+                    <button class="cyber-btn w-full">View Case Study</button>
+                </div>
+                
+                <!-- Project 6: Security Awareness Training -->
+                <div class="project-card reveal" data-project="training">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="font-orbitron text-xl font-bold text-matrix-green">Security Awareness Platform</h3>
+                        <span class="px-2 py-1 bg-matrix-green rounded text-xs">EDUCATION</span>
+                    </div>
+                    <p class="text-muted-gray mb-4">
+                        Developed interactive security awareness training platform with simulated phishing campaigns, 
+                        gamified learning modules, and real-time threat simulations for organizations with 10,000+ employees.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-2 py-1 bg-steel-gray rounded text-xs">Security Training</span>
+                        <span class="px-2 py-1 bg-steel-gray rounded text-xs">Phishing Simulation</span>
+                        <span class="px-2 py-1 bg-steel-gray rounded text-xs">Gamification</span>
+                        <span class="px-2 py-1 bg-steel-gray rounded text-xs">Behavioral Analytics</span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-4 mb-4 text-center">
+                        <div>
+                            <div class="text-lg font-bold text-cyber-blue">10,000+</div>
+                            <div class="text-xs text-muted-gray">Employees Trained</div>
+                        </div>
+                        <div>
+                            <div class="text-lg font-bold text-matrix-green">78%</div>
+                            <div class="text-xs text-muted-gray">Phishing Reduction</div>
+                        </div>
+                        <div>
+                            <div class="text-lg font-bold text-warning-amber">95%</div>
+                            <div class="text-xs text-muted-gray">Completion Rate</div>
+                        </div>
+                    </div>
+                    <button class="cyber-btn w-full">View Case Study</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Case Study Modal -->
+    <div id="case-study-modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <div id="modal-content">
+                <!-- Dynamic content will be loaded here -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <div class="font-orbitron text-lg font-bold text-glow mb-2">Manan Shah</div>
+                    <p class="text-sm text-muted-gray">Cybersecurity Specialist & Security Analyst</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="https://linkedin.com/in/mananshah237" class="text-cyber-blue hover:text-matrix-green transition-colors">
+                        LinkedIn
+                    </a>
+                    <a href="https://github.com/mananshah237" class="text-cyber-blue hover:text-matrix-green transition-colors">
+                        GitHub
+                    </a>
+                    <a href="mailto:manan.shah@example.com" class="text-cyber-blue hover:text-matrix-green transition-colors">
+                        Email
+                    </a>
+                </div>
+            </div>
+            <div class="border-t border-steel-gray mt-6 pt-6 text-center text-sm text-muted-gray">
+                © 2025 Manan Shah. All rights reserved. | Secured with advanced encryption protocols.
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Portfolio-specific JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            initPortfolioPage();
+        });
+
+        function initPortfolioPage() {
+            initScrollAnimations();
+            initVulnerabilityScanner();
+            initProjectCards();
+            initMobileMenu();
+        }
+
+        // Scroll animations
+        function initScrollAnimations() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.reveal').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // Vulnerability Scanner
+        function initVulnerabilityScanner() {
+            const startScanBtn = document.getElementById('start-scan');
+            const targetInput = document.getElementById('target-input');
+            const scanType = document.getElementById('scan-type');
+            const scanStatus = document.getElementById('scan-status');
+            const scanBar = document.getElementById('scan-bar');
+            const scanPercentage = document.getElementById('scan-percentage');
+            const resultsContainer = document.getElementById('vulnerability-results');
+
+            startScanBtn.addEventListener('click', function() {
+                if (!targetInput.value.trim()) {
+                    scanStatus.textContent = 'Please enter a target URL/IP';
+                    scanStatus.className = 'text-crimson-red mb-4';
+                    return;
+                }
+
+                startScanBtn.disabled = true;
+                startScanBtn.textContent = 'Scanning in Progress...';
+                startScanBtn.classList.add('scanning');
+                
+                scanStatus.textContent = `Initiating ${scanType.value} scan on ${targetInput.value}`;
+                scanStatus.className = 'text-cyber-blue mb-4';
+                
+                resultsContainer.innerHTML = '';
+                
+                // Simulate scan progress
+                let progress = 0;
+                const scanInterval = setInterval(() => {
+                    progress += Math.random() * 15 + 5;
+                    if (progress > 100) progress = 100;
+                    
+                    scanBar.style.width = progress + '%';
+                    scanPercentage.textContent = Math.round(progress) + '%';
+                    
+                    // Add vulnerability findings during scan
+                    if (progress > 20 && resultsContainer.children.length === 0) {
+                        addVulnerability('INFO', 'Initial reconnaissance completed', 'low');
+                    }
+                    if (progress > 40 && resultsContainer.children.length === 1) {
+                        addVulnerability('MEDIUM', 'Outdated software detected', 'medium');
+                    }
+                    if (progress > 60 && resultsContainer.children.length === 2) {
+                        addVulnerability('HIGH', 'Weak SSL/TLS configuration', 'high');
+                    }
+                    if (progress > 80 && resultsContainer.children.length === 3) {
+                        addVulnerability('CRITICAL', 'SQL injection vulnerability', 'critical');
+                    }
+                    
+                    if (progress >= 100) {
+                        clearInterval(scanInterval);
+                        setTimeout(() => {
+                            startScanBtn.disabled = false;
+                            startScanBtn.textContent = 'Initiate Security Scan';
+                            startScanBtn.classList.remove('scanning');
+                            scanStatus.textContent = 'Scan completed successfully';
+                            scanStatus.className = 'text-matrix-green mb-4';
+                            addVulnerability('INFO', 'Security scan completed - 4 findings', 'low');
+                        }, 1000);
+                    }
+                }, 200);
+            });
+
+            function addVulnerability(severity, description, level) {
+                const vulnCard = document.createElement('div');
+                vulnCard.className = `vulnerability-card ${level}`;
+                vulnCard.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <span class="font-mono text-xs text-${level === 'critical' ? 'crimson-red' : level === 'high' ? 'warning-amber' : level === 'medium' ? 'cyber-blue' : 'matrix-green'}">${severity}</span>
+                            <p class="text-sm mt-1">${description}</p>
+                        </div>
+                        <div class="text-xs text-muted-gray">${Math.floor(Math.random() * 60 + 10)}s ago</div>
+                    </div>
+                `;
+                
+                resultsContainer.appendChild(vulnCard);
+                
+                // Animate in
+                anime({
+                    targets: vulnCard,
+                    opacity: [0, 1],
+                    translateX: [-20, 0],
+                    duration: 300,
+                    easing: 'easeOutQuart'
+                });
+            }
+        }
+
+        // Project cards interaction
+        function initProjectCards() {
+            const projectCards = document.querySelectorAll('.project-card');
+            
+            projectCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const projectType = this.getAttribute('data-project');
+                    showCaseStudy(projectType);
+                });
+            });
+        }
+
+        function showCaseStudy(projectType) {
+            const caseStudies = {
+                pentest: {
+                    title: 'Enterprise Penetration Testing Case Study',
+                    content: `
+                        <h3 class="font-orbitron text-2xl font-bold mb-4 text-crimson-red">Executive Summary</h3>
+                        <p class="mb-6">Comprehensive penetration testing engagement for a Fortune 500 financial services company, revealing critical security vulnerabilities across web applications, network infrastructure, and human factors.</p>
+                        
+                        <h4 class="font-orbitron text-lg font-bold mb-2 text-cyber-blue">Key Findings</h4>
+                        <ul class="list-disc list-inside mb-6 space-y-2">
+                            <li>12 critical vulnerabilities including SQL injection and privilege escalation</li>
+                            <li>47 total security issues across infrastructure and applications</li>
+                            <li>Successful social engineering campaign with 65% click rate</li>
+                            <li>Outdated security patches on 30% of critical systems</li>
+                        </ul>
+                        
+                        <h4 class="font-orbitron text-lg font-bold mb-2 text-matrix-green">Impact & Results</h4>
+                        <div class="grid grid-cols-2 gap-4 mb-6">
+                            <div class="bg-steel-gray p-4 rounded-lg">
+                                <div class="text-2xl font-bold text-crimson-red">100%</div>
+                                <div class="text-sm text-muted-gray">Critical Issues Remediated</div>
+                            </div>
+                            <div class="bg-steel-gray p-4 rounded-lg">
+                                <div class="text-2xl font-bold text-matrix-green">$2.3M</div>
+                                <div class="text-sm text-muted-gray">Potential Loss Prevented</div>
+                            </div>
+                        </div>
+                    `
+                },
+                zerotrust: {
+                    title: 'Zero Trust Network Architecture Implementation',
+                    content: `
+                        <h3 class="font-orbitron text-2xl font-bold mb-4 text-matrix-green">Project Overview</h3>
+                        <p class="mb-6">Complete zero-trust security architecture implementation for a healthcare organization protecting 5000+ employees and sensitive patient data while ensuring HIPAA compliance.</p>
+                        
+                        <h4 class="font-orbitron text-lg font-bold mb-2 text-cyber-blue">Implementation Components</h4>
+                        <ul class="list-disc list-inside mb-6 space-y-2">
+                            <li>Multi-factor authentication across all systems</li>
+                            <li>Network micro-segmentation with 50+ security zones</li>
+                            <li>Continuous monitoring and behavioral analytics</li>
+                            <li>Encrypted data-in-transit and at-rest</li>
+                        </ul>
+                        
+                        <h4 class="font-orbitron text-lg font-bold mb-2 text-matrix-green">Security Improvements</h4>
+                        <div class="grid grid-cols-2 gap-4 mb-6">
+                            <div class="bg-steel-gray p-4 rounded-lg">
+                                <div class="text-2xl font-bold text-matrix-green">99.9%</div>
+                                <div class="text-sm text-muted-gray">System Uptime</div>
+                            </div>
+                            <div class="bg-steel-gray p-4 rounded-lg">
+                                <div class="text-2xl font-bold text-cyber-blue">0</div>
+                                <div class="text-sm text-muted-gray">Security Breaches</div>
+                            </div>
+                        </div>
+                    `
+                }
+                // Add more case studies as needed
+            };
+
+            const modal = document.getElementById('case-study-modal');
+            const modalContent = document.getElementById('modal-content');
+            const study = caseStudies[projectType];
+            
+            if (study) {
+                modalContent.innerHTML = `
+                    <h2 class="font-orbitron text-3xl font-bold mb-6 text-glow">${study.title}</h2>
+                    ${study.content}
+                    <div class="mt-8 text-center">
+                        <button class="cyber-btn" onclick="closeModal()">Close Case Study</button>
+                    </div>
+                `;
+                
+                modal.classList.add('active');
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('case-study-modal').classList.remove('active');
+        }
+
+        // Mobile menu
+        function initMobileMenu() {
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const nav = document.querySelector('nav');
+            
+            if (mobileMenuBtn) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    let mobileMenu = document.getElementById('mobile-menu');
+                    if (!mobileMenu) {
+                        mobileMenu = createMobileMenu();
+                        nav.appendChild(mobileMenu);
+                    }
+                    mobileMenu.classList.toggle('hidden');
+                });
+            }
+        }
+
+        function createMobileMenu() {
+            const mobileMenu = document.createElement('div');
+            mobileMenu.id = 'mobile-menu';
+            mobileMenu.className = 'md:hidden bg-steel-gray border-t border-cyber-blue hidden';
+            mobileMenu.innerHTML = `
+                <div class="px-6 py-4 space-y-4">
+                    <a href="index.html" class="block nav-link">Home</a>
+                    <a href="portfolio.html" class="block nav-link text-cyber-blue">Portfolio</a>
+                    <a href="about.html" class="block nav-link">About</a>
+                    <a href="contact.html" class="block nav-link">Contact</a>
+                </div>
+            `;
+            return mobileMenu;
+        }
+    </script>
+</body>
+</html>

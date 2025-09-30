@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Manan Shah | Cybersecurity Professional</title>
+    <meta name="description" content="Get in touch with Manan Shah for cybersecurity consulting, penetration testing, and security analysis services.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        :root {
+            --cyber-blue: #00d4ff;
+            --matrix-green: #00ff88;
+            --warning-amber: #ff6b35;
+            --deep-charcoal: #1a1a1a;
+            --steel-gray: #2d3748;
+            --soft-white: #f7fafc;
+            --muted-gray: #a0aec0;
+            --crimson-red: #e53e3e;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--deep-charcoal);
+            color: var(--soft-white);
+            overflow-x: hidden;
+        }
+        
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        .font-orbitron {
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        /* Background Effects */
+        .cyber-bg {
+            background: linear-gradient(135deg, var(--deep-charcoal) 0%, #0f0f0f 100%);
+            position: relative;
+        }
+        
+        .circuit-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.1;
+            background-image: 
+                linear-gradient(90deg, var(--cyber-blue) 1px, transparent 1px),
+                linear-gradient(var(--cyber-blue) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: circuit-flow 20s linear infinite;
+        }
+        
+        @keyframes circuit-flow {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+        
+        /* Glow Effects */
+        .glow-blue {
+            box-shadow: 0 0 20px var(--cyber-blue), 0 0 40px var(--cyber-blue);
+        }
+        
+        .text-glow {
+            text-shadow: 0 0 10px var(--cyber-blue), 0 0 20px var(--cyber-blue);
+        }
+        
+        /* Navigation */
+        .nav-glass {
+            background: rgba(26, 26, 26, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--cyber-blue);
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: var(--cyber-blue);
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--cyber-blue);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        /* Security Quiz */
+        .quiz-container {
+            background: rgba(45, 55, 72, 0.8);
+            border: 1px solid var(--cyber-blue);
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .quiz-question {
+            background: var(--steel-gray);
+            border: 1px solid var(--cyber-blue);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+        
+        .quiz-option {
+            background: var(--steel-gray);
+            border: 1px solid transparent;
+            border-radius: 6px;
+            padding: 12px;
+            margin: 8px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .quiz-option:hover {
+            border-color: var(--cyber-blue);
+            background: rgba(0, 212, 255, 0.1);
+        }
+        
+        .quiz-option.selected {
+            border-color: var(--matrix-green);
+            background: rgba(0, 255, 136, 0.2);
+        }
+        
+        .quiz-option.correct {
+            border-color: var(--matrix-green);
+            background: rgba(0, 255, 136, 0.3);
+        }
+        
+        .quiz-option.incorrect {
+            border-color: var(--crimson-red);
+            background: rgba(229, 62, 62, 0.3);
+        }
+        
+        .quiz-progress {
+            height: 8px;
+            background: var(--steel-gray);
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+        
+        .quiz-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--cyber-blue), var(--matrix-green));
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+        
+        /* Contact Form */
+        .contact-container {
+            background: rgba(45, 55, 72, 0.8);
+            border: 1px solid var(--cyber-blue);
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .contact-input {
+            background: var(--steel-gray);
+            border: 1px solid var(--cyber-blue);
+            border-radius: 6px;
+            padding: 12px;
+            color: var(--soft-white);
+            width: 100%;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-input:focus {
+            outline: none;
+            border-color: var(--matrix-green);
+            box-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
+        }
+        
+        .contact-input.error {
+            border-color: var(--crimson-red);
+            box-shadow: 0 0 10px rgba(229, 62, 62, 0.3);
+        }
+        
+        .contact-input.valid {
+            border-color: var(--matrix-green);
+            box-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
+        }
+        
+        /* Security Badge */
+        .security-badge {
+            background: linear-gradient(45deg, var(--cyber-blue), var(--matrix-green));
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin: 0 auto 1rem;
+            animation: badge-glow 2s infinite alternate;
+        }
+        
+        @keyframes badge-glow {
+            0% { box-shadow: 0 0 10px var(--cyber-blue); }
+            100% { box-shadow: 0 0 20px var(--matrix-green), 0 0 30px var(--cyber-blue); }
+        }
+        
+        /* Achievement Display */
+        .achievement {
+            background: rgba(45, 55, 72, 0.6);
+            border: 1px solid var(--matrix-green);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            margin: 1rem 0;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.5s ease;
+        }
+        
+        .achievement.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+        
+        /* Contact Info Cards */
+        .contact-card {
+            background: rgba(45, 55, 72, 0.6);
+            border: 1px solid transparent;
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .contact-card:hover {
+            border-color: var(--cyber-blue);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.2);
+        }
+        
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--steel-gray);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.5rem;
+        }
+        
+        /* Buttons */
+        .cyber-btn {
+            background: linear-gradient(45deg, var(--cyber-blue), var(--matrix-green));
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            color: var(--deep-charcoal);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cyber-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 212, 255, 0.4);
+        }
+        
+        .cyber-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .cyber-btn.secondary {
+            background: var(--steel-gray);
+            color: var(--soft-white);
+            border: 1px solid var(--cyber-blue);
+        }
+        
+        .cyber-btn.secondary:hover {
+            background: rgba(0, 212, 255, 0.1);
+        }
+        
+        /* Footer */
+        .footer {
+            background: rgba(15, 15, 15, 0.9);
+            border-top: 1px solid var(--steel-gray);
+            padding: 2rem 0;
+            text-align: center;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .quiz-container,
+            .contact-container {
+                padding: 1rem;
+            }
+        }
+        
+        /* Scroll Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Form Validation */
+        .validation-message {
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+            font-family: 'JetBrains Mono', monospace;
+        }
+        
+        .validation-message.error {
+            color: var(--crimson-red);
+        }
+        
+        .validation-message.success {
+            color: var(--matrix-green);
+        }
+    </style>
+</head>
+<body class="cyber-bg">
+    <!-- Circuit Pattern Background -->
+    <div class="circuit-pattern"></div>
+    
+    <!-- Navigation -->
+    <nav class="nav-glass fixed top-0 left-0 right-0 z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="font-orbitron text-xl font-bold text-glow">
+                    <a href="index.html">Manan Shah</a>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="portfolio.html" class="nav-link">Portfolio</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="contact.html" class="nav-link text-cyber-blue">Contact</a>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-cyber-blue">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Header -->
+    <section class="pt-32 pb-16">
+        <div class="container mx-auto px-6">
+            <div class="text-center reveal">
+                <h1 class="font-orbitron text-5xl lg:text-7xl font-bold mb-6 text-glow">
+                    SECURE
+                    <br>
+                    <span class="text-matrix-green">CONTACT</span>
+                </h1>
+                <p class="text-xl text-muted-gray max-w-3xl mx-auto">
+                    Ready to discuss your cybersecurity needs? Get in touch through secure channels and let's strengthen 
+                    your digital security posture together.
+                </p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Security Quiz Challenge -->
+    <section class="py-16">
+        <div class="container mx-auto px-6">
+            <div class="reveal">
+                <h2 class="font-orbitron text-3xl font-bold mb-8 text-center text-glow">Cybersecurity Knowledge Challenge</h2>
+                <div class="quiz-container">
+                    <div class="text-center mb-6">
+                        <div class="security-badge">🔐</div>
+                        <h3 class="font-orbitron text-xl font-bold text-cyber-blue mb-2">Security Assessment</h3>
+                        <p class="text-muted-gray">Test your cybersecurity knowledge and earn a security clearance badge</p>
+                    </div>
+                    
+                    <div class="quiz-progress">
+                        <div id="quiz-bar" class="quiz-bar" style="width: 0%"></div>
+                    </div>
+                    <div class="text-center text-sm text-muted-gray mb-6">
+                        Question <span id="current-question">1</span> of <span id="total-questions">5</span> | 
+                        Score: <span id="current-score">0</span>/<span id="max-score">5</span>
+                    </div>
+                    
+                    <div id="quiz-content">
+                        <!-- Quiz questions will be populated here -->
+                    </div>
+                    
+                    <div class="flex justify-between mt-6">
+                        <button id="prev-question" class="cyber-btn secondary" disabled>Previous</button>
+                        <button id="next-question" class="cyber-btn">Next Question</button>
+                    </div>
+                    
+                    <div id="quiz-result" class="achievement">
+                        <div class="text-4xl mb-4">🏆</div>
+                        <h3 class="font-orbitron text-xl font-bold text-matrix-green mb-2">Security Clearance Achieved!</h3>
+                        <p class="text-muted-gray">You've demonstrated strong cybersecurity knowledge</p>
+                        <div class="mt-4">
+                            <div class="text-2xl font-bold text-cyber-blue" id="final-score">5/5</div>
+                            <div class="text-sm text-muted-gray">Questions Correct</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Form -->
+    <section class="py-16">
+        <div class="container mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Contact Form -->
+                <div class="reveal">
+                    <div class="contact-container">
+                        <h2 class="font-orbitron text-2xl font-bold mb-6 text-glow">Secure Message Portal</h2>
+                        
+                        <form id="contact-form" class="space-y-4">
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-mono text-muted-gray mb-2">Full Name *</label>
+                                    <input type="text" id="contact-name" class="contact-input" required>
+                                    <div class="validation-message" id="name-validation"></div>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-mono text-muted-gray mb-2">Email Address *</label>
+                                    <input type="email" id="contact-email" class="contact-input" required>
+                                    <div class="validation-message" id="email-validation"></div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-mono text-muted-gray mb-2">Subject *</label>
+                                <select id="contact-subject" class="contact-input" required>
+                                    <option value="">Select a subject</option>
+                                    <option value="consulting">Security Consulting</option>
+                                    <option value="pentest">Penetration Testing</option>
+                                    <option value="incident">Incident Response</option>
+                                    <option value="training">Security Training</option>
+                                    <option value="other">Other</option>
+                                </select>
+                                <div class="validation-message" id="subject-validation"></div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-mono text-muted-gray mb-2">Message *</label>
+                                <textarea id="contact-message" class="contact-input" rows="5" 
+                                    placeholder="Describe your cybersecurity needs..." required></textarea>
+                                <div class="validation-message" id="message-validation"></div>
+                            </div>
+                            
+                            <div class="flex items-center space-x-2">
+                                <input type="checkbox" id="security-consent" class="text-cyber-blue">
+                                <label for="security-consent" class="text-sm text-muted-gray">
+                                    I understand this communication will be encrypted and secure
+                                </label>
+                            </div>
+                            
+                            <div class="text-center">
+                                <button type="submit" class="cyber-btn">
+                                    Send Secure Message
+                                </button>
+                            </div>
+                            
+                            <div id="form-status" class="text-center text-sm font-mono"></div>
+                        </form>
+                    </div>
+                </div>
+                
+                <!-- Contact Information -->
+                <div class="reveal">
+                    <div class="space-y-6">
+                        <div class="text-center mb-8">
+                            <h2 class="font-orbitron text-2xl font-bold mb-4 text-glow">Get In Touch</h2>
+                            <p class="text-muted-gray">
+                                Available for cybersecurity consulting, penetration testing, and security analysis projects.
+                            </p>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div class="contact-card">
+                                <div class="contact-icon">📧</div>
+                                <h3 class="font-orbitron text-lg font-bold mb-2 text-cyber-blue">Email</h3>
+                                <p class="text-sm text-muted-gray">manan.shah@example.com</p>
+                                <p class="text-xs text-muted-gray mt-2">Response within 24 hours</p>
+                            </div>
+                            
+                            <div class="contact-card">
+                                <div class="contact-icon">💼</div>
+                                <h3 class="font-orbitron text-lg font-bold mb-2 text-matrix-green">LinkedIn</h3>
+                                <p class="text-sm text-muted-gray">linkedin.com/in/mananshah237</p>
+                                <p class="text-xs text-muted-gray mt-2">Professional networking</p>
+                            </div>
+                            
+                            <div class="contact-card">
+                                <div class="contact-icon">🐙</div>
+                                <h3 class="font-orbitron text-lg font-bold mb-2 text-warning-amber">GitHub</h3>
+                                <p class="text-sm text-muted-gray">github.com/mananshah237</p>
+                                <p class="text-xs text-muted-gray mt-2">Open source projects</p>
+                            </div>
+                            
+                            <div class="contact-card">
+                                <div class="contact-icon">🌐</div>
+                                <h3 class="font-orbitron text-lg font-bold mb-2 text-crimson-red">Location</h3>
+                                <p class="text-sm text-muted-gray">Arlington, Texas</p>
+                                <p class="text-xs text-muted-gray mt-2">Available for remote work</p>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-steel-gray p-4 rounded-lg">
+                            <h3 class="font-orbitron text-lg font-bold mb-2 text-cyber-blue">Availability Status</h3>
+                            <div class="flex items-center space-x-2 mb-2">
+                                <div class="w-3 h-3 bg-matrix-green rounded-full animate-pulse"></div>
+                                <span class="text-sm">Open to work - Cybersecurity roles</span>
+                            </div>
+                            <p class="text-xs text-muted-gray">
+                                Currently seeking opportunities in penetration testing, security analysis, 
+                                and incident response. Available for full-time positions and consulting projects.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <div class="font-orbitron text-lg font-bold text-glow mb-2">Manan Shah</div>
+                    <p class="text-sm text-muted-gray">Cybersecurity Specialist & Security Analyst</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="https://linkedin.com/in/mananshah237" class="text-cyber-blue hover:text-matrix-green transition-colors">
+                        LinkedIn
+                    </a>
+                    <a href="https://github.com/mananshah237" class="text-cyber-blue hover:text-matrix-green transition-colors">
+                        GitHub
+                    </a>
+                    <a href="mailto:manan.shah@example.com" class="text-cyber-blue hover:text-matrix-green transition-colors">
+                        Email
+                    </a>
+                </div>
+            </div>
+            <div class="border-t border-steel-gray mt-6 pt-6 text-center text-sm text-muted-gray">
+                © 2025 Manan Shah. All rights reserved. | Secured with advanced encryption protocols.
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Contact page specific JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            initContactPage();
+        });
+
+        function initContactPage() {
+            initScrollAnimations();
+            initSecurityQuiz();
+            initContactForm();
+            initMobileMenu();
+        }
+
+        // Scroll animations
+        function initScrollAnimations() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.reveal').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // Security Quiz
+        function initSecurityQuiz() {
+            const quizData = [
+                {
+                    question: "Which of the following is NOT part of the CIA triad in cybersecurity?",
+                    options: ["Confidentiality", "Integrity", "Availability", "Authentication"],
+                    correct: 3,
+                    explanation: "The CIA triad consists of Confidentiality, Integrity, and Availability. Authentication is a separate security concept."
+                },
+                {
+                    question: "What does SQL injection primarily target?",
+                    options: ["Network protocols", "Database queries", "File systems", "Memory buffers"],
+                    correct: 1,
+                    explanation: "SQL injection attacks target database queries by inserting malicious SQL code through user input."
+                },
+                {
+                    question: "Which port is typically used for HTTPS traffic?",
+                    options: ["80", "443", "22", "3389"],
+                    correct: 1,
+                    explanation: "Port 443 is the standard port for HTTPS (HTTP Secure) encrypted web traffic."
+                },
+                {
+                    question: "What is the primary purpose of a firewall?",
+                    options: ["Virus scanning", "Network traffic control", "Password management", "Data encryption"],
+                    correct: 1,
+                    explanation: "Firewalls control network traffic by filtering incoming and outgoing packets based on security rules."
+                },
+                {
+                    question: "Which attack involves tricking users into revealing sensitive information?",
+                    options: ["DDoS attack", "Phishing attack", "Buffer overflow", "Man-in-the-middle"],
+                    correct: 1,
+                    explanation: "Phishing attacks use social engineering to trick users into revealing passwords, credit cards, or other sensitive data."
+                }
+            ];
+
+            let currentQuestion = 0;
+            let score = 0;
+            let selectedAnswers = [];
+
+            const quizContent = document.getElementById('quiz-content');
+            const currentQuestionSpan = document.getElementById('current-question');
+            const totalQuestionsSpan = document.getElementById('total-questions');
+            const currentScoreSpan = document.getElementById('current-score');
+            const maxScoreSpan = document.getElementById('max-score');
+            const quizBar = document.getElementById('quiz-bar');
+            const prevBtn = document.getElementById('prev-question');
+            const nextBtn = document.getElementById('next-question');
+            const quizResult = document.getElementById('quiz-result');
+
+            totalQuestionsSpan.textContent = quizData.length;
+            maxScoreSpan.textContent = quizData.length;
+
+            function displayQuestion() {
+                const question = quizData[currentQuestion];
+                
+                quizContent.innerHTML = `
+                    <div class="quiz-question">
+                        <h4 class="font-orbitron text-lg font-bold mb-4 text-cyber-blue">
+                            Question ${currentQuestion + 1}
+                        </h4>
+                        <p class="text-lg mb-6">${question.question}</p>
+                        <div class="space-y-2">
+                            ${question.options.map((option, index) => `
+                                <div class="quiz-option ${selectedAnswers[currentQuestion] === index ? 'selected' : ''}" 
+                                     data-index="${index}">
+                                    ${String.fromCharCode(65 + index)}. ${option}
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div id="question-feedback" class="mt-4 text-sm font-mono"></div>
+                    </div>
+                `;
+
+                // Update progress
+                currentQuestionSpan.textContent = currentQuestion + 1;
+                quizBar.style.width = ((currentQuestion + 1) / quizData.length * 100) + '%';
+
+                // Update button states
+                prevBtn.disabled = currentQuestion === 0;
+                nextBtn.textContent = currentQuestion === quizData.length - 1 ? 'Finish Quiz' : 'Next Question';
+
+                // Add click handlers to options
+                document.querySelectorAll('.quiz-option').forEach(option => {
+                    option.addEventListener('click', selectOption);
+                });
+
+                // Show feedback if answer was already selected
+                if (selectedAnswers[currentQuestion] !== undefined) {
+                    showFeedback();
+                }
+            }
+
+            function selectOption(e) {
+                const selectedIndex = parseInt(e.target.dataset.index);
+                selectedAnswers[currentQuestion] = selectedIndex;
+
+                // Update visual state
+                document.querySelectorAll('.quiz-option').forEach((option, index) => {
+                    option.classList.remove('selected');
+                    if (index === selectedIndex) {
+                        option.classList.add('selected');
+                    }
+                });
+
+                showFeedback();
+            }
+
+            function showFeedback() {
+                const question = quizData[currentQuestion];
+                const selectedIndex = selectedAnswers[currentQuestion];
+                const feedbackEl = document.getElementById('question-feedback');
+                
+                if (selectedIndex === question.correct) {
+                    feedbackEl.innerHTML = `<span class="text-matrix-green">✓ Correct! ${question.explanation}</span>`;
+                    if (!document.querySelector('.quiz-option.correct')) {
+                        document.querySelectorAll('.quiz-option')[selectedIndex].classList.add('correct');
+                    }
+                } else {
+                    feedbackEl.innerHTML = `<span class="text-crimson-red">✗ Incorrect. ${question.explanation}</span>`;
+                    document.querySelectorAll('.quiz-option')[selectedIndex].classList.add('incorrect');
+                    document.querySelectorAll('.quiz-option')[question.correct].classList.add('correct');
+                }
+            }
+
+            function nextQuestion() {
+                if (selectedAnswers[currentQuestion] === undefined) {
+                    document.getElementById('question-feedback').innerHTML = 
+                        '<span class="text-warning-amber">Please select an answer before proceeding</span>';
+                    return;
+                }
+
+                if (currentQuestion < quizData.length - 1) {
+                    currentQuestion++;
+                    displayQuestion();
+                } else {
+                    finishQuiz();
+                }
+            }
+
+            function prevQuestion() {
+                if (currentQuestion > 0) {
+                    currentQuestion--;
+                    displayQuestion();
+                }
+            }
+
+            function finishQuiz() {
+                // Calculate final score
+                score = 0;
+                quizData.forEach((question, index) => {
+                    if (selectedAnswers[index] === question.correct) {
+                        score++;
+                    }
+                });
+
+                // Hide quiz content and show results
+                document.querySelector('.quiz-container .quiz-progress').style.display = 'none';
+                document.querySelector('.quiz-container .text-center').style.display = 'none';
+                quizContent.style.display = 'none';
+                document.querySelector('.flex.justify-between').style.display = 'none';
+
+                // Update and show result
+                document.getElementById('final-score').textContent = `${score}/${quizData.length}`;
+                
+                const percentage = (score / quizData.length) * 100;
+                let badgeClass = 'text-crimson-red';
+                let badgeText = 'Security Rookie';
+                
+                if (percentage >= 80) {
+                    badgeClass = 'text-matrix-green';
+                    badgeText = 'Security Expert';
+                } else if (percentage >= 60) {
+                    badgeClass = 'text-cyber-blue';
+                    badgeText = 'Security Analyst';
+                } else if (percentage >= 40) {
+                    badgeClass = 'text-warning-amber';
+                    badgeText = 'Security Trainee';
+                }
+
+                document.getElementById('final-score').className = `text-2xl font-bold ${badgeClass}`;
+                document.querySelector('#quiz-result h3').textContent = `${badgeText} Badge Earned!`;
+                
+                quizResult.classList.add('show');
+
+                // Animate result
+                anime({
+                    targets: quizResult,
+                    scale: [0.8, 1],
+                    opacity: [0, 1],
+                    duration: 800,
+                    easing: 'easeOutElastic(1, .8)'
+                });
+            }
+
+            // Event listeners
+            nextBtn.addEventListener('click', nextQuestion);
+            prevBtn.addEventListener('click', prevQuestion);
+
+            // Initialize first question
+            displayQuestion();
+        }
+
+        // Contact Form
+        function initContactForm() {
+            const form = document.getElementById('contact-form');
+            const inputs = form.querySelectorAll('.contact-input');
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const formStatus = document.getElementById('form-status');
+
+            // Real-time validation
+            inputs.forEach(input => {
+                input.addEventListener('blur', validateField);
+                input.addEventListener('input', clearValidation);
+            });
+
+            form.addEventListener('submit', handleSubmit);
+
+            function validateField(e) {
+                const field = e.target;
+                const value = field.value.trim();
+                const fieldName = field.id.replace('contact-', '');
+                const validationEl = document.getElementById(`${fieldName}-validation`);
+
+                let isValid = true;
+                let message = '';
+
+                if (field.hasAttribute('required') && !value) {
+                    isValid = false;
+                    message = 'This field is required';
+                } else if (fieldName === 'email' && value && !isValidEmail(value)) {
+                    isValid = false;
+                    message = 'Please enter a valid email address';
+                } else if (fieldName === 'message' && value && value.length < 10) {
+                    isValid = false;
+                    message = 'Message must be at least 10 characters';
+                }
+
+                if (isValid && value) {
+                    field.classList.remove('error');
+                    field.classList.add('valid');
+                    validationEl.innerHTML = '<span class="success">✓ Valid</span>';
+                } else if (!isValid) {
+                    field.classList.remove('valid');
+                    field.classList.add('error');
+                    validationEl.innerHTML = `<span class="error">✗ ${message}</span>`;
+                } else {
+                    field.classList.remove('error', 'valid');
+                    validationEl.innerHTML = '';
+                }
+
+                return isValid;
+            }
+
+            function clearValidation(e) {
+                const field = e.target;
+                const fieldName = field.id.replace('contact-', '');
+                const validationEl = document.getElementById(`${fieldName}-validation`);
+                
+                field.classList.remove('error');
+                validationEl.innerHTML = '';
+            }
+
+            function isValidEmail(email) {
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return emailRegex.test(email);
+            }
+
+            function handleSubmit(e) {
+                e.preventDefault();
+
+                // Validate all fields
+                let isFormValid = true;
+                inputs.forEach(input => {
+                    if (!validateField({ target: input })) {
+                        isFormValid = false;
+                    }
+                });
+
+                // Check security consent
+                const securityConsent = document.getElementById('security-consent');
+                if (!securityConsent.checked) {
+                    isFormValid = false;
+                    formStatus.innerHTML = '<span class="text-warning-amber">Please acknowledge secure communication</span>';
+                }
+
+                if (!isFormValid) {
+                    formStatus.innerHTML = '<span class="text-crimson-red">Please correct the errors above</span>';
+                    return;
+                }
+
+                // Simulate form submission
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Encrypting & Sending...';
+                formStatus.innerHTML = '<span class="text-cyber-blue">🔒 Encrypting message with AES-256...</span>';
+
+                setTimeout(() => {
+                    formStatus.innerHTML = '<span class="text-matrix-green">✓ Message sent successfully! I\'ll respond within 24 hours.</span>';
+                    submitBtn.textContent = 'Message Sent ✓';
+                    
+                    // Reset form after delay
+                    setTimeout(() => {
+                        form.reset();
+                        inputs.forEach(input => {
+                            input.classList.remove('valid', 'error');
+                        });
+                        document.querySelectorAll('.validation-message').forEach(el => el.innerHTML = '');
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = 'Send Secure Message';
+                        formStatus.innerHTML = '';
+                    }, 3000);
+                }, 2000);
+            }
+        }
+
+        // Mobile menu
+        function initMobileMenu() {
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const nav = document.querySelector('nav');
+            
+            if (mobileMenuBtn) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    let mobileMenu = document.getElementById('mobile-menu');
+                    if (!mobileMenu) {
+                        mobileMenu = createMobileMenu();
+                        nav.appendChild(mobileMenu);
+                    }
+                    mobileMenu.classList.toggle('hidden');
+                });
+            }
+        }
+
+        function createMobileMenu() {
+            const mobileMenu = document.createElement('div');
+            mobileMenu.id = 'mobile-menu';
+            mobileMenu.className = 'md:hidden bg-steel-gray border-t border-cyber-blue hidden';
+            mobileMenu.innerHTML = `
+                <div class="px-6 py-4 space-y-4">
+                    <a href="index.html" class="block nav-link">Home</a>
+                    <a href="portfolio.html" class="block nav-link">Portfolio</a>
+                    <a href="about.html" class="block nav-link">About</a>
+                    <a href="contact.html" class="block nav-link text-cyber-blue">Contact</a>
+                </div>
+            `;
+            return mobileMenu;
+        }
+    </script>
+</body>
+</html>
